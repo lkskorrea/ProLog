@@ -4,6 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Minha Fazer 150 SED • 2014 — Acompanhamento &amp; Manutenção</title>
+  <meta name="theme-color" content="#0b1120" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Fazer 150" />
+  <link id="pwa-manifest-link" rel="manifest" href="data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22Minha%20Fazer%20150%20SED%202014%22%2C%22short_name%22%3A%22Fazer%20150%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230b1120%22%2C%22theme_color%22%3A%22%230b1120%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%2520viewBox%3D%270%200%20192%20192%27%253E%253Crect%2520width%3D%27192%27%2520height%3D%27192%27%2520rx%3D%2742%27%2520fill%3D%27%230f2957%27%2F%253E%253Ccircle%2520cx%3D%2796%27%2520cy%3D%2796%27%2520r%3D%2756%27%2520fill%3D%27none%27%2520stroke%3D%27%23f97316%27%2520stroke-width%3D%2714%27%2F%253E%253Cpath%2520d%3D%27M96%2096l28-30%27%2520stroke%3D%27%2338bdf8%27%2520stroke-width%3D%2712%27%2520stroke-linecap%3D%27round%27%2F%253E%253Ccircle%2520cx%3D%2796%27%2520cy%3D%2796%27%2520r%3D%2710%27%2520fill%3D%27%23ffffff%27%2F%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22192x192%20512x512%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%2C%22purpose%22%3A%22any%20maskable%22%7D%5D%7D" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <style>
@@ -78,13 +84,19 @@
         </div>
       </div>
 
-      <button id="btn-edit-odo" type="button" class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700/80 transition shrink-0" title="Atualizar hodômetro">
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="btn-install-app" type="button" class="flex items-center gap-1.5 px-2.5 py-2 rounded-xl bg-orange-500/15 hover:bg-orange-500/25 border border-orange-500/40 text-orange-300 text-xs font-bold transition shrink-0" title="Instalar aplicativo no celular">
+          <i data-lucide="download" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">Instalar</span>
+        </button>
+        <button id="btn-edit-odo" type="button" class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700/80 transition shrink-0" title="Atualizar hodômetro">
         <div class="text-right leading-tight">
           <span class="block text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Hodômetro</span>
           <span id="header-odo" class="text-sm font-bold text-sky-300 tabular-nums">45.000 km</span>
         </div>
-        <i data-lucide="pencil" class="w-3.5 h-3.5 text-slate-400"></i>
-      </button>
+          <i data-lucide="pencil" class="w-3.5 h-3.5 text-slate-400"></i>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -583,6 +595,59 @@
       <div class="flex justify-end gap-2">
         <button data-close-modal="modal-new-maint" type="button" class="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 text-sm font-semibold">Cancelar</button>
         <button id="btn-save-new-maint" type="button" class="px-5 py-2 rounded-xl yamaha-gradient text-white text-sm font-bold">Adicionar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Install App (PWA) -->
+  <div id="modal-install" class="fixed inset-0 z-40 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-sm rounded-2xl bg-slate-900 border border-slate-700 p-5 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-white flex items-center gap-2">
+          <i data-lucide="smartphone" class="w-5 h-5 text-orange-400"></i>
+          Instalar App Fazer 150
+        </h3>
+        <button data-close-modal="modal-install" type="button" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+
+      <p id="install-status-text" class="text-xs text-slate-300 leading-relaxed">
+        Adicione o app à tela inicial do celular para abrir em tela cheia, como um aplicativo instalado.
+      </p>
+
+      <div id="install-native-wrap" class="hidden">
+        <button id="btn-trigger-native-install" type="button" class="w-full py-3 rounded-xl yamaha-gradient hover:brightness-110 text-white text-sm font-bold flex items-center justify-center gap-2 shadow-lg">
+          <i data-lucide="download" class="w-4 h-4"></i>
+          Instalar Agora
+        </button>
+      </div>
+
+      <div class="space-y-2.5">
+        <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 space-y-1">
+          <span class="text-xs font-bold text-emerald-400 flex items-center gap-1.5">
+            <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> Android (Chrome)
+          </span>
+          <p class="text-[11px] text-slate-300 leading-relaxed">
+            Abra pelo link do GitHub Pages, toque no menu <strong>⋮</strong> (canto superior direito) e escolha <strong>Instalar app</strong> ou <strong>Adicionar à tela inicial</strong>.
+          </p>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 space-y-1">
+          <span class="text-xs font-bold text-sky-400 flex items-center gap-1.5">
+            <i data-lucide="share" class="w-3.5 h-3.5"></i> iPhone (Safari)
+          </span>
+          <p class="text-[11px] text-slate-300 leading-relaxed">
+            Abra pelo link do GitHub Pages no Safari, toque em <strong>Compartilhar</strong> (ícone de quadrado com seta) e depois em <strong>Adicionar à Tela de Início</strong>.
+          </p>
+        </div>
+      </div>
+
+      <div class="pt-1 border-t border-slate-800 space-y-2">
+        <button id="btn-download-sw" type="button" class="w-full py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold flex items-center justify-center gap-2 transition">
+          <i data-lucide="file-code" class="w-4 h-4 text-sky-400"></i>
+          Baixar sw.js (para GitHub Pages)
+        </button>
+        <p class="text-[10px] text-slate-500 text-center">
+          Opcional: coloque o <code class="text-slate-300">sw.js</code> na mesma pasta do <code class="text-slate-300">index.html</code> no GitHub para habilitar o aviso automático de instalação no Android.
+        </p>
       </div>
     </div>
   </div>
@@ -1545,6 +1610,77 @@
       renderAll();
       showToast('Abastecimento salvo!');
     });
+
+    // ==================== PWA / INSTALL APP ====================
+    let deferredInstallPrompt = null;
+    const isStandalone = window.matchMedia && window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+
+    if (isStandalone) {
+      const btnInstall = document.getElementById('btn-install-app');
+      if (btnInstall) btnInstall.classList.add('hidden');
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      const wrap = document.getElementById('install-native-wrap');
+      if (wrap) wrap.classList.remove('hidden');
+    });
+
+    window.addEventListener('appinstalled', () => {
+      deferredInstallPrompt = null;
+      const btnInstall = document.getElementById('btn-install-app');
+      if (btnInstall) btnInstall.classList.add('hidden');
+      closeModal('modal-install');
+      showToast('App Fazer 150 instalado com sucesso!');
+    });
+
+    document.getElementById('btn-install-app').addEventListener('click', () => {
+      const wrap = document.getElementById('install-native-wrap');
+      if (deferredInstallPrompt && wrap) {
+        wrap.classList.remove('hidden');
+      }
+      document.getElementById('modal-install').classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+    });
+
+    document.getElementById('btn-trigger-native-install').addEventListener('click', async () => {
+      if (!deferredInstallPrompt) {
+        showToast('Use as instruções abaixo para adicionar à tela inicial.');
+        return;
+      }
+      try {
+        deferredInstallPrompt.prompt();
+        const choice = await deferredInstallPrompt.userChoice;
+        if (choice && choice.outcome === 'accepted') {
+          showToast('Instalando app...');
+        }
+        deferredInstallPrompt = null;
+        closeModal('modal-install');
+      } catch (e) {
+        showToast('Use o menu do navegador para instalar.');
+      }
+    });
+
+    document.getElementById('btn-download-sw').addEventListener('click', () => {
+      const swCode = `const CACHE_NAME = 'fazer150-v1';\nself.addEventListener('install', (e) => {\n  e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(['./', './index.html'])));\n  self.skipWaiting();\n});\nself.addEventListener('activate', (e) => { e.waitUntil(self.clients.claim()); });\nself.addEventListener('fetch', (e) => {\n  e.respondWith(caches.match(e.request).then((r) => r || fetch(e.request)));\n});\n`;
+      const blob = new Blob([swCode], { type: 'application/javascript' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'sw.js';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast('Arquivo sw.js baixado!');
+    });
+
+    if ('serviceWorker' in navigator && location.protocol === 'https:') {
+      try {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      } catch (e) {}
+    }
 
     // Initial render
     renderAll();
